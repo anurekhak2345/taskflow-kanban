@@ -1,5 +1,11 @@
 const STATUSES = ['todo', 'in-progress', 'done'];
 
+const STATUS_LABELS = {
+  todo: 'To Do',
+  'in-progress': 'In Progress',
+  done: 'Done',
+};
+
 const PRIORITY_LABELS = {
   high: 'High',
   medium: 'Medium',
@@ -65,16 +71,18 @@ function formatTodayLabel() {
   });
 }
 
-function createActionButton({ action, id, label, title, className, disabled = false }) {
+function createActionButton({ action, id, status, label, title, className }) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = className;
   button.dataset.action = action;
   button.dataset.id = String(id);
+  if (status) {
+    button.dataset.status = status;
+  }
   button.textContent = label;
   button.title = title;
   button.setAttribute('aria-label', title);
-  button.disabled = disabled;
   return button;
 }
 
@@ -105,22 +113,23 @@ function createTaskCard(task) {
   actionsEl.className = 'card-actions';
 
   const statusIndex = STATUSES.indexOf(task.status);
-  const moveLeftBtn = createActionButton({
-    action: 'move-left',
-    id: task.id,
-    label: '←',
-    title: 'Move task left',
-    className: 'card-btn move-btn',
-    disabled: statusIndex === 0,
+  [statusIndex - 1, statusIndex + 1].forEach((targetIndex) => {
+    if (targetIndex < 0 || targetIndex >= STATUSES.length) return;
+
+    const targetStatus = STATUSES[targetIndex];
+    const targetLabel = STATUS_LABELS[targetStatus];
+    actionsEl.appendChild(
+      createActionButton({
+        action: 'move',
+        id: task.id,
+        status: targetStatus,
+        label: targetLabel,
+        title: `Move task to ${targetLabel}`,
+        className: 'card-btn move-btn',
+      })
+    );
   });
-  const moveRightBtn = createActionButton({
-    action: 'move-right',
-    id: task.id,
-    label: '→',
-    title: 'Move task right',
-    className: 'card-btn move-btn',
-    disabled: statusIndex === STATUSES.length - 1,
-  });
+
   const deleteBtn = createActionButton({
     action: 'delete',
     id: task.id,
@@ -129,7 +138,7 @@ function createTaskCard(task) {
     className: 'card-btn delete-btn',
   });
 
-  actionsEl.append(moveLeftBtn, moveRightBtn, deleteBtn);
+  actionsEl.appendChild(deleteBtn);
   card.append(titleEl, metaEl, actionsEl);
   return card;
 }
@@ -151,15 +160,13 @@ function render() {
   });
 }
 
-function moveTask(taskId, direction) {
+function moveTask(taskId, targetStatus) {
+  if (!STATUSES.includes(targetStatus)) return;
+
   const task = tasks.find((item) => item.id === taskId);
   if (!task) return;
 
-  const currentIndex = STATUSES.indexOf(task.status);
-  const nextIndex = currentIndex + direction;
-  if (nextIndex < 0 || nextIndex >= STATUSES.length) return;
-
-  task.status = STATUSES[nextIndex];
+  task.status = targetStatus;
   render();
 }
 
@@ -242,10 +249,8 @@ board.addEventListener('click', (event) => {
   const taskId = Number(button.dataset.id);
   const action = button.dataset.action;
 
-  if (action === 'move-left') {
-    moveTask(taskId, -1);
-  } else if (action === 'move-right') {
-    moveTask(taskId, 1);
+  if (action === 'move') {
+    moveTask(taskId, button.dataset.status);
   } else if (action === 'delete') {
     deleteTask(taskId);
   }

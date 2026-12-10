@@ -13,7 +13,7 @@ Interactive three-column Kanban board built with semantic HTML, CSS Grid, and va
 ### Week 2 — JavaScript Interactivity
 - **Single Source of Truth**: All tasks live in a `tasks` array (`{ id, title, priority, status, dueDate }`) and the board is rebuilt from data via `render()`.
 - **Add Tasks**: Submitting the form prevents page reload, rejects empty or whitespace-only titles, adds the new task to `To Do`, and re-renders.
-- **Move & Delete Tasks**: Event delegation on `#board` handles `←`, `→`, and `Delete` (with `confirm()`) buttons using `data-action` and `data-id` attributes.
+- **Move & Delete Tasks**: Event delegation on `#board` handles process buttons (`To Do`, `In Progress`, `Done`) and `Delete` (with `confirm()`) using `data-action`, `data-status`, and `data-id` attributes.
 - **Live Column Counts**: `render()` updates `(count)` on every column whenever tasks change.
 - **Inline Title Editing (Stretch Goal)**: Double-click any task title to edit it inline (`Enter` or blur to save, `Escape` to cancel).
 
