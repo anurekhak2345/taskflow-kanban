@@ -21,7 +21,6 @@
         class="task-input"
         name="title"
         placeholder="Add a new task..."
-        required
       >
 
       <label class="sr-only" for="priority-select">Priority</label>
@@ -35,80 +34,32 @@
     </form>
   </header>
 
-  <main class="board" aria-label="Kanban board">
+  <main class="board" id="board" aria-label="Kanban board">
     <section class="column" data-status="todo" aria-labelledby="heading-todo">
       <div class="column-header">
         <h2 id="heading-todo" class="column-title">To Do</h2>
-        <span class="task-count">(3)</span>
+        <span class="task-count">(0)</span>
       </div>
 
-      <div class="task-list">
-        <article class="task-card">
-          <h3 class="task-title">Design project wireframes for sprint review</h3>
-          <div class="task-meta">
-            <span class="priority-badge priority-high">High</span>
-            <time class="task-due-date" datetime="2026-12-05">Due Dec 5</time>
-          </div>
-        </article>
-
-        <article class="task-card">
-          <h3 class="task-title">Set up color variables and typography scale</h3>
-          <div class="task-meta">
-            <span class="priority-badge priority-medium">Medium</span>
-            <time class="task-due-date" datetime="2026-12-06">Due Dec 6</time>
-          </div>
-        </article>
-
-        <article class="task-card">
-          <h3 class="task-title">Draft README with setup instructions</h3>
-          <div class="task-meta">
-            <span class="priority-badge priority-low">Low</span>
-            <time class="task-due-date" datetime="2026-12-08">Due Dec 8</time>
-          </div>
-        </article>
-      </div>
+      <div class="task-list"></div>
     </section>
 
     <section class="column" data-status="in-progress" aria-labelledby="heading-in-progress">
       <div class="column-header">
         <h2 id="heading-in-progress" class="column-title">In Progress</h2>
-        <span class="task-count">(2)</span>
+        <span class="task-count">(0)</span>
       </div>
 
-      <div class="task-list">
-        <article class="task-card">
-          <h3 class="task-title">Build responsive three-column CSS Grid layout</h3>
-          <div class="task-meta">
-            <span class="priority-badge priority-high">High</span>
-            <time class="task-due-date" datetime="2026-12-04">Due Dec 4</time>
-          </div>
-        </article>
-
-        <article class="task-card">
-          <h3 class="task-title">Style reusable task cards and priority badges</h3>
-          <div class="task-meta">
-            <span class="priority-badge priority-medium">Medium</span>
-            <time class="task-due-date" datetime="2026-12-05">Due Dec 5</time>
-          </div>
-        </article>
-      </div>
+      <div class="task-list"></div>
     </section>
 
     <section class="column" data-status="done" aria-labelledby="heading-done">
       <div class="column-header">
         <h2 id="heading-done" class="column-title">Done</h2>
-        <span class="task-count">(1)</span>
+        <span class="task-count">(0)</span>
       </div>
 
-      <div class="task-list">
-        <article class="task-card">
-          <h3 class="task-title">Initialize Git repository and project folder</h3>
-          <div class="task-meta">
-            <span class="priority-badge priority-low">Low</span>
-            <time class="task-due-date" datetime="2026-12-03">Due Dec 3</time>
-          </div>
-        </article>
-      </div>
+      <div class="task-list"></div>
     </section>
   </main>
 
