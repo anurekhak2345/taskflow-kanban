@@ -16,6 +16,16 @@ const PRIORITY_LABELS = {
   low: 'Low',
 };
 
+// JSONPlaceholder returns Latin placeholder titles; map them to readable English tasks
+const SAMPLE_TITLE_TRANSLATIONS = {
+  'delectus aut autem': 'Set up project repository and starter files',
+  'quis ut nam facilis et officia qui': 'Design responsive Kanban board columns',
+  'fugiat veniam minus': 'Implement add, move, and delete task actions',
+  'et porro tempora': 'Connect localStorage persistence for saved tasks',
+  'laboriosam mollitia et enim quasi adipisci quia provident illum':
+    'Test offline import error handling and search filter',
+};
+
 let idCounter = 0;
 let searchQuery = '';
 let priorityFilter = 'all';
@@ -241,7 +251,7 @@ async function importSampleTasks() {
     const items = await response.json();
     const importedTasks = items.map((item, index) => ({
       id: generateId(),
-      title: item.title,
+      title: SAMPLE_TITLE_TRANSLATIONS[item.title] || item.title,
       priority: PRIORITIES[index % PRIORITIES.length],
       status: item.completed ? 'done' : 'todo',
       dueDate: formatTodayLabel(),
