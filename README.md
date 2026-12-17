@@ -15,15 +15,21 @@ Interactive three-column Kanban board built with semantic HTML, CSS Grid, and va
 - **Add Tasks**: Submitting the form prevents page reload, rejects empty or whitespace-only titles, adds the new task to `To Do`, and re-renders.
 - **Move & Delete Tasks**: Event delegation on `#board` handles process buttons (`To Do`, `In Progress`, `Done`) and `Delete` (with `confirm()`) using `data-action`, `data-status`, and `data-id` attributes.
 - **Live Column Counts**: `render()` updates `(count)` on every column whenever tasks change.
-- **Inline Title Editing (Stretch Goal)**: Double-click any task title to edit it inline (`Enter` or blur to save, `Escape` to cancel).
+- **Inline Title Editing**: Double-click any task title to edit it inline (`Enter` or blur to save, `Escape` to cancel).
+
+### Week 3 — Persistence, API Import & Live Filtering
+- **Persistent Storage**: `saveTasks()` and `loadTasks()` persist tasks in `localStorage` (`JSON.stringify` / `JSON.parse`), safely falling back to an empty array on first load.
+- **Starter Data Import**: **Import sample tasks** fetches 5 todos from `jsonplaceholder.typicode.com/todos?_limit=5` with `async/await`, maps `completed` items to `done` (otherwise `todo`), shows an `Importing...` loading state, and displays a friendly error banner via `try/catch` if the request fails.
+- **Live Search & Priority Filter**: Case-insensitive title search (`.toLowerCase().includes()`) and priority dropdown filter visible cards in real time without altering saved data.
+- **Clear Board**: **Clear board** button removes all tasks after confirmation and updates `localStorage`.
 
 ## Project Structure
 
 ```text
 taskflow-kanban/
-├── index.html   # Semantic HTML board structure
-├── style.css    # CSS variables, Grid/Flexbox layout, card & button styles, media query
-├── script.js    # Task state array, render(), form handling, and event delegation
+├── index.html   # Semantic HTML board & toolbar structure
+├── style.css    # CSS variables, Grid/Flexbox layout, card & toolbar styles, media query
+├── script.js    # localStorage persistence, API import, live search/filter, and DOM events
 └── README.md    # Project overview
 ```
 

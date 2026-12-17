@@ -92,6 +92,7 @@ body {
 }
 
 .task-input,
+.search-input,
 .priority-select {
   height: 2.5rem;
   padding: 0 0.75rem;
@@ -103,11 +104,13 @@ body {
   border-radius: var(--radius-sm);
 }
 
-.task-input {
+.task-input,
+.search-input {
   min-width: 240px;
 }
 
 .task-input:focus,
+.search-input:focus,
 .priority-select:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -131,11 +134,76 @@ body {
   background-color: var(--accent-hover);
 }
 
+/* Board Toolbar (Search, Filter, Import, Clear) */
+.board-toolbar {
+  max-width: 1280px;
+  margin: 1.5rem auto 0;
+  padding: 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.toolbar-filters,
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.secondary-btn {
+  height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-header);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background-color: var(--bg-column);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.danger-btn:hover:not(:disabled) {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+  border-color: var(--priority-high-bg);
+}
+
+.status-message {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-height: 1.25rem;
+}
+
+.status-message.is-error {
+  color: var(--priority-high-text);
+}
+
+.status-message.is-success {
+  color: var(--priority-low-text);
+}
+
 /* Three-Column Kanban Board */
 .board {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem 2rem 2rem;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
@@ -303,13 +371,21 @@ body {
     padding: 1rem;
   }
 
-  .add-task-form {
+  .add-task-form,
+  .toolbar-filters,
+  .toolbar-actions {
     width: 100%;
   }
 
-  .task-input {
+  .task-input,
+  .search-input {
     flex: 1;
     min-width: 0;
+  }
+
+  .board-toolbar {
+    margin-top: 1rem;
+    padding: 0 1rem;
   }
 
   .board {

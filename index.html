@@ -34,6 +34,37 @@
     </form>
   </header>
 
+  <section class="board-toolbar" aria-label="Board controls">
+    <div class="toolbar-filters">
+      <label class="sr-only" for="search-input">Search tasks</label>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Search tasks by title..."
+      >
+
+      <label class="sr-only" for="priority-filter">Filter by priority</label>
+      <select id="priority-filter" class="priority-select">
+        <option value="all" selected>All Priorities</option>
+        <option value="high">High Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="low">Low Priority</option>
+      </select>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" id="import-btn" class="secondary-btn">
+        Import sample tasks
+      </button>
+      <button type="button" id="clear-board-btn" class="secondary-btn danger-btn">
+        Clear board
+      </button>
+    </div>
+
+    <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+  </section>
+
   <main class="board" id="board" aria-label="Kanban board">
     <section class="column" data-status="todo" aria-labelledby="heading-todo">
       <div class="column-header">
